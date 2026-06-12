@@ -1,0 +1,31 @@
+# Sample STS configuration. See README.md for the full reference.
+issuer: http://localhost:9998
+port: 9998
+signing_key_file: ./sts_rsa.pem # generated on first run if absent
+
+# The external OIDC identity provider that handles interactive logins.
+# Endpoints are resolved via OIDC discovery from the issuer URL, so any
+# spec-compliant provider (Entra ID, Keycloak, Auth0, Dex, ...) works.
+upstream:
+  issuer: https://idp.example.com
+  client_id: sts-broker
+  client_secret: change-me
+  scopes: [openid, profile, email]
+
+clients:
+  # Confidential web client using the brokered authorization code flow.
+  - id: web-app
+    secret: s3cret
+    redirect_uris: [http://localhost:3000/callback]
+    grant_types: [authorization_code, refresh_token]
+    scopes: [openid, profile, email, offline_access]
+    audience: [api://my-api]
+    access_token_lifetime: 15m
+    dev_mode: true # allows http:// redirect uris; remove in production
+
+  # Machine-to-machine client using the client_credentials grant.
+  - id: batch-job
+    secret: also-change-me
+    grant_types: [client_credentials]
+    scopes: [api.read]
+    audience: [api://my-api]

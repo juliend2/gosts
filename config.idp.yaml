@@ -1,0 +1,26 @@
+# STS configuration for local development against the interactive dev IdP
+# (cmd/idp) and the demo relying party (cmd/demoapp). Start in this order:
+#   go run ./cmd/idp -port 9996
+#   go run ./cmd/sts -config config.idp.yaml
+#   go run ./cmd/demoapp -port 9995
+# then open http://localhost:9995 and sign in as ada/lovelace or grace/hopper.
+issuer: http://localhost:9998
+port: 9998
+signing_key_file: ./sts_rsa.pem # generated on first run if absent
+
+upstream:
+  issuer: http://localhost:9996
+  client_id: sts-broker
+  client_secret: brokersecret
+  scopes: [openid, profile, email]
+
+clients:
+  # The demo relying party (cmd/demoapp).
+  - id: web-app
+    secret: s3cret
+    redirect_uris: [http://localhost:9995/callback]
+    grant_types: [authorization_code, refresh_token]
+    scopes: [openid, profile, email, offline_access]
+    audience: [api://my-api]
+    access_token_lifetime: 15m
+    dev_mode: true # allows http:// redirect uris; remove in production

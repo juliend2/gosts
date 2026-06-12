@@ -1,0 +1,2 @@
+# Signing keys must never be committed.
+*.pem

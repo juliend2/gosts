@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STS Demo App</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #111827;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 2rem 2.5rem;
+      width: 22rem;
+      text-align: center;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+    p.hint { color: #6b7280; font-size: 0.85rem; margin: 0 0 1.5rem; }
+    a.button {
+      display: block;
+      padding: 0.6rem;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a.button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>STS Demo App</h1>
+    <p class="hint">A relying party of the security token service. Signing in
+      sends you to the STS, which brokers the login to the identity provider.</p>
+    <a class="button" href="/signin">Sign in</a>
+  </main>
+</body>
+</html>

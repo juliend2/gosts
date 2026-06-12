@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signed in — STS Demo App</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background: #f3f4f6;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #111827;
+      padding: 2rem 1rem;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 2rem 2.5rem;
+      width: 42rem;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 0.95rem; margin: 1.5rem 0 0.5rem; }
+    p.hint { color: #6b7280; font-size: 0.85rem; margin: 0 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+    th, td {
+      text-align: left;
+      padding: 0.35rem 0.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+      word-break: break-all;
+    }
+    th { color: #6b7280; font-weight: 600; white-space: nowrap; }
+    pre, code {
+      font-size: 0.8rem;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 0.6rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: block;
+      margin: 0;
+    }
+    details { margin-bottom: 0.5rem; }
+    summary { cursor: pointer; font-size: 0.85rem; color: #374151; }
+    a.button {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a.button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Signed in{{if .Name}} as {{.Name}}{{end}}</h1>
+    <p class="hint">{{if .Email}}{{.Email}} · {{end}}{{.Sub}}</p>
+
+    <h2>Token response</h2>
+    <table>
+      <tr><th>token_type</th><td>{{.TokenType}}</td></tr>
+      <tr><th>expires_in</th><td>{{.ExpiresIn}}</td></tr>
+      <tr><th>scope</th><td>{{.Scope}}</td></tr>
+    </table>
+
+    <h2>ID token claims</h2>
+    <table>
+      {{range .Claims}}<tr><th>{{.Key}}</th><td>{{.Value}}</td></tr>
+      {{end}}
+    </table>
+
+    {{if .Userinfo}}
+    <h2>Userinfo (fetched with the access token)</h2>
+    <pre>{{.Userinfo}}</pre>
+    {{end}}
+
+    <h2>Raw tokens</h2>
+    <details><summary>access_token</summary><code>{{.AccessToken}}</code></details>
+    {{if .RefreshToken}}<details><summary>refresh_token</summary><code>{{.RefreshToken}}</code></details>{{end}}
+    <details><summary>id_token</summary><code>{{.IDToken}}</code></details>
+
+    <a class="button" href="/signin">Sign in again</a>
+  </main>
+</body>
+</html>
