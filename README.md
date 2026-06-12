@@ -36,6 +36,44 @@ On first start the STS generates an RSA signing key at `signing_key_file`.
 The key id is derived from the public key, so tokens stay verifiable across
 restarts as long as the file is kept.
 
+The sample `config.yaml` points at a placeholder upstream
+(`https://idp.example.com`) and will fail discovery at startup — use the
+local development stack below, or point `upstream` at a real provider first.
+
+## Local development stack
+
+The repo ships everything needed to run the complete brokered flow locally,
+no external provider required:
+
+| Binary | Port | Role |
+|---|---|---|
+| `cmd/idp` | 9996 | interactive dev identity provider with an HTML login page |
+| `cmd/sts` | 9998 | the STS itself, configured via `config.idp.yaml` |
+| `cmd/demoapp` | 9995 | demo relying party: home page, sign-in, code exchange |
+| `cmd/fakeidp` | 9997 | headless auto-approving IdP (no UI), for scripted use |
+
+Start in this order — the STS discovers the IdP at startup, and the demo app
+discovers the STS:
+
+```sh
+go run ./cmd/idp -port 9996               # terminal 1
+go run ./cmd/sts -config config.idp.yaml  # terminal 2
+go run ./cmd/demoapp -port 9995           # terminal 3
+```
+
+Then open **http://localhost:9995**, click *Sign in* and log in as one of the
+demo users (`ada`/`lovelace` or `grace`/`hopper`). The demo app redirects you
+to the STS, which brokers the login to the dev IdP; after the login form the
+demo app's `/callback` exchanges the authorization code at the STS
+automatically and shows the resulting tokens: the decoded ID token claims,
+the userinfo response fetched with the access token, and the raw
+access/refresh/ID tokens.
+
+All three dev components keep state in memory and compare credentials in
+plain text — they are development tools only, never expose them beyond
+localhost. The wiring (issuer URLs, client ids, secrets, redirect URI) lives
+in `config.idp.yaml` and in the binaries' flag defaults.
+
 ### Endpoints
 
 | Path | Purpose |
@@ -94,10 +132,13 @@ go test ./...
 ```
 
 This includes hermetic end-to-end tests (`internal/e2e`) that run the whole
-STS and a fake upstream OIDC provider in-process and drive the complete
-brokered code flow, refresh token rotation, the client_credentials grant and
-the relevant failure paths — no Docker or network access needed. To test
-against a real upstream, run e.g. [Dex](https://dexidp.io/) locally and point
+STS and an upstream OIDC provider in-process and drive the complete brokered
+code flow, refresh token rotation, the client_credentials grant and the
+relevant failure paths — no Docker or network access needed. The UI flow is
+covered too: the tests log in through the dev IdP's HTML form (including the
+wrong-password path) and drive the demo app from its home page through the
+sign-in redirect chain to the rendered tokens page. To test against a real
+upstream, run e.g. [Dex](https://dexidp.io/) locally and point
 `upstream.issuer` at it.
 
 ## Scope and limitations (first iteration)
