@@ -19,7 +19,7 @@ party toward one external identity provider**:
 ```
 App (RP) ──authorize──▶ STS /authorize ──redirect──▶ External IdP /authorize
                           │   ◀──────── /login/callback ◀───────────┘
-App ◀── STS auth code ────┘
+App ◀── STS auth code ───┘
 App ──code──▶ STS /oauth/token ──▶ STS-issued RS256 JWT + ID token
 
 M2M client ──client_credentials──▶ STS /oauth/token ──▶ RS256 JWT
@@ -45,12 +45,12 @@ local development stack below, or point `upstream` at a real provider first.
 The repo ships everything needed to run the complete brokered flow locally,
 no external provider required:
 
-| Binary | Port | Role |
-|---|---|---|
-| `cmd/idp` | 9996 | interactive dev identity provider with an HTML login page |
-| `cmd/sts` | 9998 | the STS itself, configured via `config.idp.yaml` |
-| `cmd/demoapp` | 9995 | demo relying party: home page, sign-in, code exchange |
-| `cmd/fakeidp` | 9997 | headless auto-approving IdP (no UI), for scripted use |
+| Binary        | Port | Role                                                      |
+|---------------|------|-----------------------------------------------------------|
+| `cmd/idp`     | 9996 | interactive dev identity provider with an HTML login page |
+| `cmd/sts`     | 9998 | the STS itself, configured via `config.idp.yaml`          |
+| `cmd/demoapp` | 9995 | demo relying party: home page, sign-in, code exchange     |
+| `cmd/fakeidp` | 9997 | headless auto-approving IdP (no UI), for scripted use     |
 
 Start in this order — the STS discovers the IdP at startup, and the demo app
 discovers the STS:
@@ -76,15 +76,15 @@ in `config.idp.yaml` and in the binaries' flag defaults.
 
 ### Endpoints
 
-| Path | Purpose |
-|---|---|
-| `/.well-known/openid-configuration` | discovery document |
-| `/authorize` | authorization endpoint (code flow) |
-| `/oauth/token` | token endpoint (code, refresh, client_credentials) |
-| `/keys` | JWKS with the RS256 signing key |
-| `/userinfo` | userinfo endpoint |
-| `/oauth/introspect` | token introspection |
-| `/revoke` | token revocation |
+| Path                                | Purpose                                             |
+|-------------------------------------|-----------------------------------------------------|
+| `/.well-known/openid-configuration` | discovery document                                  |
+| `/authorize`                        | authorization endpoint (code flow)                  |
+| `/oauth/token`                      | token endpoint (code, refresh, client_credentials)  |
+| `/keys`                             | JWKS with the RS256 signing key                     |
+| `/userinfo`                         | userinfo endpoint                                   |
+| `/oauth/introspect`                 | token introspection                                 |
+| `/revoke`                           | token revocation                                    |
 
 ### client_credentials example
 
