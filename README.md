@@ -105,7 +105,7 @@ issuer: http://localhost:9998   # must match the public URL of the STS
 port: 9998                      # listen port (default 9998)
 signing_key_file: ./sts_rsa.pem # RSA key PEM, generated if missing
 
-upstream:                       # the external identity provider
+upstream:                          # the external identity provider
   issuer: https://idp.example.com  # OIDC discovery is used from here
   client_id: sts-broker            # the STS's own client at the upstream
   client_secret: "..."
